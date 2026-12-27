@@ -1,3 +1,76 @@
+# 🎬 QuickShow — Production-Ready Backend RESTful API for Ticket Booking
+
+A RESTful API service for an online cinema built with **Laravel** and **Docker**. The project focuses on clean architecture (Action Pattern), asynchronous background processing (Queues/Jobs), race condition prevention, and automated data synchronization.
+
+The entire application stack is containerized and runs smoothly via Docker Compose (Laravel Sail).
+---
+
+## 🛠 Tech Stack
+
+- **Backend:** PHP 8.3+, Laravel 11
+- **Database:** MySQL 8.0 (relational schema design, pessimistic locking via `lockForUpdate()`)
+- **Caching & Queues:** Redis (Atomic Locks, caching, session & queue driver)
+- **Testing:** PHPUnit (Unit & Integration tests for Actions, HTTP client faking)
+- **Authentication:** Laravel Socialite (Google OAuth2), HTTP-only Secure Cookies, Access Tokens, CSRF Protection
+- **Integrations:** Kinopoisk API (HTTP Client Pools), Stripe API (Payments & Webhooks)
+- **Frontend:** React (SPA) + Bootstrap
+
+---
+
+## 🏗 Architecture & Key Features
+
+### 🐳 1. Dockerized Environment
+- The full application stack (Laravel, MySQL, Redis, Queue Workers) is isolated in Docker containers, ensuring a consistent environment across development and deployment.
+
+### 🧩 2. Clean Architecture (Action & Service Layers)
+- **Thin Controllers:** Business logic is extracted from controllers into isolated, single-responsibility Action classes (`SyncMoviesAction`, `SearchMoviesAction`, etc.).
+- **Data Mapper Pattern:** External API payloads (Kinopoisk) are normalized before being persisted to the database, decoupling the application from third-party schema changes.
+- **Production-Safe Configuration:** Environment variables are mapped through `config/services.php` and accessed via `config()`, ensuring compatibility with production config caching (`config:cache`).
+
+### ⏱ 3. Queue Management & Automatic Booking Expiration
+- **Delayed Jobs:** When a ticket is booked, a delayed background job is dispatched for 10 minutes. If the payment status is not updated to `Paid`, the job automatically cancels the reservation and releases the seat.
+- **Events, Listeners & Notifications:** A dedicated event-driven flow handles email confirmations and session reminders sent 2 hours before showtime.
+
+### ⏰ 4. Task Scheduling (Laravel Scheduler)
+- A scheduled cron task runs daily at `01:00` to sync new releases, showtime schedules, and movie ratings using asynchronous HTTP client pools.
+
+### 🛡 5. Security & High-Concurrency Protection
+- **Race Condition Prevention:** Combining MySQL pessimistic locking (`lockForUpdate()`) with Redis atomic locks (`Redis::lock`) eliminates double-booking of the same seat under concurrent requests.
+- **Rate Limiting (`throttle`):** Sensitive endpoints (booking creation, payments) are limited to 3 requests per minute to prevent abuse.
+- **HTTP-Only Cookies & CSRF:** Secure authentication flow without storing sensitive tokens in `localStorage`.
+
+### 🧪 6. Automated Testing
+- Automated PHPUnit tests cover core methods, services, and business logic.
+- Uses `Http::fake()`, `Mockery`, and `Carbon::setTestNow()` for isolated, deterministic testing without hitting external APIs.
+
+---
+
+## 🔄 User Flow
+
+1. **Sign Up / Log In:** Authenticate via Email or Google OAuth.
+2. **Browse Movies:** View the catalog synced automatically from the Kinopoisk API.
+3. **Select Showtime & Seat:** Choose an available seat in the cinema hall.
+4. **Book:** The seat is temporarily locked and reserved for 10 minutes.
+5. **Pay:** Complete checkout via Stripe.
+   - *If paid:* A confirmation email is sent.
+   - *If unpaid after 10 minutes:* A delayed queue job automatically cancels the reservation and frees the seat.
+
+---
+
+## 🚀 Getting Started (Docker)
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/dev-backend-core/online-shop.git](https://github.com/dev-backend-core/online-shop.git)
+cd online-shop
+
+
+
+
+
+
+
+
 # 🎬 QuickShow — Production-Ready Backend RESTful API для бронирования билетов
 
 REST API сервис для онлайн-кинотеатра на Laravel и Docker.Проект разработан с использованием чистой архитектуры (Action Pattern), асинхронной обработки задач (Queues/Jobs), защиты от Race Conditions и автоматической фоновой синхронизации данных.
