@@ -70,8 +70,6 @@ The entire application stack is containerized and runs smoothly via Docker Compo
 ### Part 1: Backend Setup (Docker)
 
 1. Clone the repository
-```bash
-
 git clone https://github.com/dev-backend-core/online-shop.git 
 cd online-shop
 
