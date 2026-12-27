@@ -118,10 +118,9 @@ docker run --rm \
 # Task scheduler (daily movie sync & reminders)
 ./vendor/bin/sail artisan schedule:work
 ```
-### Part 1: Backend Setup (Docker)
-```bash
-Part 2: Frontend Setup (Local Node.js)
+### Part 2: Frontend Setup (Local Node.js)
 Once the backend Docker containers are up and running, open a new terminal on your host machine:
+```bash
 
 cd QuickShow/client   
 npm install
