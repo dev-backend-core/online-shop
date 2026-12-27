@@ -128,8 +128,7 @@ npm run dev
 
 The frontend dev server will start locally (check the terminal output for the exact URL, e.g., http://localhost:5174).
 
-```markdown
 ## ⚠️ Known Limitations & Roadmap
 
-- **Simplified Email Login (Demo Only):** The current email-based sign-in flow allows users to authenticate by entering an email address without password verification or a one-time confirmation code (OTP). This was left simplified for quick local testing and demo purposes. **Google OAuth2** is the recommended, fully verified authentication method.  
-  *Planned fix:* Implement proper password hashing (`Hash::make()`), registration/login validation, email verification, and password reset flows.
+- Simplified Email Login (Demo Only): The current email-based sign-in flow allows users to authenticate by entering an email address without password verification or a one-time confirmation code (OTP). This was left simplified for quick local testing and demo purposes. Google OAuth2 is the recommended, fully verified authentication method.  
+- Planned fix: Implement proper password hashing (`Hash::make()`), registration/login validation, email verification, and password reset flows.
