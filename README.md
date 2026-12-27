@@ -68,7 +68,7 @@ The entire application stack is containerized and runs smoothly via Docker Compo
 ---
 
 ### Part 1: Backend Setup (Docker)
-
+```bash
 1. Clone the repository
 git clone https://github.com/dev-backend-core/online-shop.git 
 cd online-shop
@@ -117,8 +117,10 @@ docker run --rm \
 
 # Task scheduler (daily movie sync & reminders)
 ./vendor/bin/sail artisan schedule:work
-
-### Part 2: Frontend Setup (Local Node.js)
+```
+### Part 1: Backend Setup (Docker)
+```bash
+Part 2: Frontend Setup (Local Node.js)
 Once the backend Docker containers are up and running, open a new terminal on your host machine:
 
 cd QuickShow/client   
